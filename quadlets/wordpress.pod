@@ -1,0 +1,12 @@
+[Unit]
+Wants=check-network-online.service podman-auto-update.timer
+Wants=wordpress-app.service wordpress-db.service
+Before=wordpress-app.service wordpress-db.service
+After=check-network-online.service
+
+[Pod]
+PublishPort=80:80
+PodName=wordpress
+
+[Install]
+WantedBy=default.target

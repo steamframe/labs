@@ -1,0 +1,12 @@
+[Unit]
+Wants=network-online.service podman-auto-update.timer
+Wants=omada-controller-app.service
+Before=omada-controller-app.service
+After=network-online.service
+
+[Pod]
+#PublishPort=80:80
+PodName=omada-controller
+
+[Install]
+WantedBy=default.target

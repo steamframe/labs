@@ -1,0 +1,16 @@
+[Unit]
+Wants=omada-controller-pod.service
+After=omada-controller-pod.service
+PartOf=omada-controller-pod.service
+
+[Container]
+ContainerName=omada-controller-app
+StopTimeout=60
+Ulimit=nofile=4096:8192
+Network=host
+Environment=TZ=Europe/Berlin
+Volume=omada-data:/opt/tplink/EAPController/data
+Volume=omada-logs:/opt/tplink/EAPController/logs
+Pod=omada-controller.pod
+Image=docker.io/mbentley/omada-controller:5.15
+AutoUpdate=registry
